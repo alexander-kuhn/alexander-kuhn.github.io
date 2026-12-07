@@ -1,92 +1,360 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alexander Kuhn</title>
+
+  <title>Alexander Kuhn | Artist</title>
+  <meta name="description" content="Alexander Kuhn — Visual artist exploring nature, light and atmosphere through painting.">
+
   <link rel="icon" href="favicon.png" type="image/png">
+
   <style>
+
+    :root {
+      --background: #f8f7f3;
+      --text: #292926;
+      --secondary: #85837c;
+      --line: #deddd7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 0;
-      line-height: 1.6;
-      color: #333;
-      background-color: #f9f9f9;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      background: #1e1e1e;
-      color: white;
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-    main {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    section {
-      margin-bottom: 2.5rem;
-    }
-    h1, h2 {
-      color: #1e1e1e;
-    }
+
     a {
-      color: #0066cc;
+      color: inherit;
       text-decoration: none;
+      transition: opacity 0.2s ease;
     }
+
     a:hover {
-      text-decoration: underline;
+      opacity: 0.6;
     }
-    footer {
+
+    /* Navigation */
+
+    header {
+      max-width: 1400px;
+      margin: auto;
+      padding: 32px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      font-size: 13px;
+    }
+
+    /* Main layout */
+
+    main {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 5%;
+    }
+
+    .intro {
       text-align: center;
-      padding: 1rem;
-      font-size: 0.9rem;
-      color: #777;
+      padding: 100px 0 110px;
     }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: normal;
+      letter-spacing: -2px;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-top: 20px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    /* Artwork gallery */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 60px 35px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding-top: 14px;
+    }
+
+    .artwork-title {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 3px;
+    }
+
+    .artwork-details {
+      font-size: 12px;
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    /* About and contact */
+
+    .information {
+      max-width: 620px;
+      margin: 120px auto;
+      text-align: center;
+    }
+
+    .information p {
+      line-height: 1.9;
+    }
+
+    .contact-link {
+      display: inline-block;
+      margin-top: 10px;
+      border-bottom: 1px solid var(--secondary);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+      font-size: 13px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 11px;
+      color: var(--secondary);
+      letter-spacing: 0.5px;
+    }
+
+    footer a {
+      margin: 0 8px;
+    }
+
+    /* Mobile layout */
+
+    @media (max-width: 650px) {
+
+      header {
+        flex-direction: column;
+        padding: 25px 20px;
+      }
+
+      nav {
+        gap: 25px;
+      }
+
+      main {
+        padding: 0 20px;
+      }
+
+      .intro {
+        padding: 65px 0 70px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .information {
+        margin: 80px auto;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+
+    }
+
   </style>
 </head>
+
 <body>
+
   <header>
-    <h1>Alexander Kuhn</h1>
+
+    <a class="logo" href="#">
+      Alexander Kuhn
+    </a>
+
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
   </header>
+
   <main>
-    <section id="about">
-      <h2> </h2>
-      <p>Mathematics, to me, is a language of structure and precision: abstract, yet remarkably effective at describing the world around us. It helps uncover patterns, explain complexity, and model processes across nature and technology.
 
-What drives me is the point where theory meets application. I enjoy working with equations and models that capture real phenomena, especially in dynamical systems, and turning them into insights or tools that make a difference beyond the blackboard.
+    <!-- INTRODUCTION -->
 
-I care about clarity more than credentials. I want to meet people where they are, explain things in a way that makes sense, and earn understanding rather than expect it.</p>
+    <section class="intro">
+      <h1>Alexander Kuhn</h1>
+      <p class="subtitle">Paintings &amp; Visual Art</p>
     </section>
 
-    <section id="skills">
-      <h2>Academic Specialisation</h2>
-      <ul>
-        <li>Dynamical Systems Theory</li>
-        <li>Mathematical Modelling and Simulation of Natural Processes</li>
-        <li>Theory and Numerics of Differential Equations (ODEs and PDEs)</li>
-      </ul>
+
+    <!-- ARTWORK GALLERY -->
+
+    <section id="work" class="gallery" aria-label="Selected artworks">
+
+      <!--
+
+      Add artworks here.
+
+      Example:
+
+      <figure class="wide">
+        <img src="images/a-lighter-flow.jpg"
+             alt="Landscape painting titled A Lighter Flow">
+
+        <figcaption>
+          <span class="artwork-title">A Lighter Flow</span>
+          <span class="artwork-details">
+            2026 · Acrylic on canvas · 140 × 80 cm
+          </span>
+        </figcaption>
+      </figure>
+
+      -->
+
     </section>
 
-    <section id="career">
-      <h2>Berufliche Vorstellungen</h2>
-      <p>Ich strebe eine Position an, in der ich Technologie sinnvoll mit Kreativität und Problemlösung verbinden kann – z. B. im Bereich Webentwicklung, Datenvisualisierung oder UX-orientierter Softwareentwicklung.</p>
+
+    <!-- ABOUT -->
+
+    <section id="about" class="information">
+
+      <h2>About</h2>
+
+      <p>
+        I am a visual artist based in Bavaria, Germany.
+        My work explores the relationship between nature,
+        light, colour and atmosphere.
+      </p>
+
+      <p>
+        Through painting, I seek to capture the quiet beauty
+        of the natural world and the feeling of being immersed
+        in a landscape.
+      </p>
+
+      <p>
+        My practice is driven by curiosity, observation and
+        experimentation with different materials, textures
+        and ways of seeing.
+      </p>
+
     </section>
 
-    <section id="projects">
-      <h2>Projekte</h2>
-      <ul>
-        <li><a href="#">Modeling of beta-glucan and arabinoxylan dynamics in brewery processes</a></li>
-        <li><a href="#">Modeling salinity concentration in arctic glacier melting processes</a></li>
-        <li><a href="#">Modeling the oribits in the milky way as a many body problem</a></li>
-      </ul>
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="information">
+
+      <h2>Contact</h2>
+
+      <p>
+        For artwork inquiries, commissions or collaborations,
+        please feel free to get in touch.
+      </p>
+
+      <a class="contact-link"
+         href="mailto:YOUR-EMAIL@example.com">
+        YOUR-EMAIL@example.com
+      </a>
+
+      <!--
+
+      Add social media links when ready:
+
+      <div class="social-links">
+        <a href="YOUR-INSTAGRAM-URL"
+           target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+        <a href="YOUR-YOUTUBE-URL"
+           target="_blank" rel="noopener noreferrer">
+          YouTube
+        </a>
+      </div>
+
+      -->
+
     </section>
+
   </main>
+
+
+  <!-- FOOTER -->
+
   <footer>
-    <p>&copy; 2025 Alexander Kuhn</p>
+
+    <p>&copy; 2026 Alexander Kuhn</p>
+
+    <a href="impressum.html">Legal Notice</a>
+    <a href="datenschutz.html">Privacy Policy</a>
+
   </footer>
+
 </body>
 </html>
-
-
