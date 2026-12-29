@@ -2,1057 +2,1029 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Alexander Kuhn | Artist</title>
-<meta name="description" content="Alexander Kuhn — Artist exploring the essence of nature and everyday moments through painting.">
-
-<link rel="icon" href="favicon.png" type="image/png">
-
-<style>
-:root {
-  --background: #f8f7f3;
-  --text: #292926;
-  --secondary: #85837c;
-  --line: #deddd7;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
-  -webkit-font-smoothing: antialiased;
-}
-
-button, a {
-  font: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-a:hover {
-  opacity: 0.6;
-}
-
-/* Navigation */
-
-header {
-  max-width: 1400px;
-  margin: auto;
-  padding: 32px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-nav {
-  display: flex;
-  gap: 30px;
-  font-size: 13px;
-}
-
-nav a.active {
-  border-bottom: 1px solid var(--text);
-}
-
-/* Main layout */
-
-main {
-  max-width: 1400px;
-  margin: auto;
-  padding: 0 5%;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-/* Home slideshow */
-
-.slideshow {
-  min-height: 75vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 25px;
-  padding: 25px 0 70px;
-}
-
-.slide-image-container {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 70vh;
-}
-
-.slide-image {
-  display: block;
-  max-width: 100%;
-  max-height: 70vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-.slide-arrow {
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font-size: 32px;
-  cursor: pointer;
-  padding: 15px;
-  transition: opacity 0.2s ease;
-}
-
-.slide-arrow:hover {
-  opacity: 0.4;
-}
-
-/* Shop */
-
-.shop-intro {
-  padding: 45px 0 55px;
-  text-align: center;
-}
-
-h1, h2 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-}
-
-.shop-intro h1 {
-  font-size: 36px;
-  margin: 0;
-}
-
-.shop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 55px 30px;
-  padding-bottom: 100px;
-}
-
-.shop-item {
-  cursor: pointer;
-  min-width: 0;
-}
-
-.shop-item img {
-  display: block;
-  width: 100%;
-  height: 320px;
-  object-fit: contain;
-  transition: opacity 0.25s ease;
-}
-
-.shop-item:hover img {
-  opacity: 0.8;
-}
-
-.shop-item h3 {
-  font-family: Georgia, serif;
-  font-size: 18px;
-  font-weight: normal;
-  margin: 13px 0 2px;
-}
-
-.shop-price {
-  color: var(--secondary);
-  font-size: 13px;
-}
-
-/* Artwork detail page */
-
-.back-link {
-  display: inline-block;
-  color: var(--secondary);
-  font-size: 13px;
-  margin: 35px 0;
-}
-
-.artwork-detail {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 70px;
-  align-items: center;
-  min-height: 65vh;
-  padding-bottom: 100px;
-}
-
-.detail-image-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.detail-image {
-  display: block;
-  max-width: 100%;
-  max-height: 75vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-.detail-info {
-  max-width: 420px;
-}
-
-.detail-info h1 {
-  font-size: 34px;
-  line-height: 1.3;
-  margin: 0 0 20px;
-}
-
-.detail-meta {
-  color: var(--secondary);
-  font-size: 13px;
-  line-height: 1.9;
-  margin-bottom: 30px;
-}
-
-.detail-price {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  margin-bottom: 25px;
-}
-
-.detail-description {
-  line-height: 1.9;
-  margin-bottom: 30px;
-}
-
-.purchase-link {
-  display: inline-block;
-  border-bottom: 1px solid var(--text);
-  padding-bottom: 4px;
-}
-
-/* About and Contact */
-
-.information {
-  max-width: 650px;
-  margin: 100px auto 130px;
-  text-align: center;
-}
-
-.information h1 {
-  font-size: 38px;
-  margin-bottom: 35px;
-}
-
-.information p {
-  line-height: 2;
-  margin-bottom: 22px;
-}
-
-.contact-link {
-  display: inline-block;
-  margin-top: 15px;
-  border-bottom: 1px solid var(--secondary);
-}
-
-/* Footer */
-
-footer {
-  border-top: 1px solid var(--line);
-  text-align: center;
-  padding: 35px 20px;
-  font-size: 11px;
-  color: var(--secondary);
-  letter-spacing: 0.5px;
-}
-
-footer a {
-  margin: 0 8px;
-}
-
-/* Mobile */
-
-@media (max-width: 750px) {
-
-  header {
-    flex-direction: column;
-    padding: 25px 20px;
-  }
-
-  nav {
-    gap: 22px;
-  }
-
-  main {
-    padding: 0 20px;
-  }
-
-  .slideshow {
-    min-height: 65vh;
-    gap: 5px;
-  }
-
-  .slide-image-container {
-    height: 60vh;
-  }
-
-  .slide-image {
-    max-height: 60vh;
-  }
-
-  .slide-arrow {
-    font-size: 24px;
-    padding: 5px;
-  }
-
-  .shop-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px 15px;
-  }
-
-  .shop-item img {
-    height: 220px;
-  }
-
-  .shop-item h3 {
-    font-size: 16px;
-  }
-
-  .artwork-detail {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding-bottom: 70px;
-  }
-
-  .detail-image {
-    max-height: 60vh;
-  }
-
-  .detail-info {
-    max-width: none;
-  }
-
-  .information {
-    margin: 75px auto 100px;
-  }
-}
-
-@media (max-width: 420px) {
-  nav {
-    gap: 16px;
-    font-size: 12px;
-  }
-
-  .shop-item img {
-    height: 175px;
-  }
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Alexander Kuhn | Artist</title>
+  <meta name="description" content="Exploring nature, light and atmosphere through painting.">
+
+  <style>
+    :root {
+      --background: #171C23;
+      --text: #EEECE5;
+      --secondary: #AAA9A3;
+      --line: #343A42;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      width: 100%;
+      padding: 28px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--secondary);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+
+    main {
+      min-height: 75vh;
+    }
+
+    .page {
+      display: none;
+      padding: 55px 5% 90px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 28px;
+      font-weight: normal;
+      margin: 0 0 35px;
+    }
+
+    h2,
+    h3 {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* HOME */
+
+    .slideshow {
+      position: relative;
+      width: 100%;
+      height: min(72vh, 850px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+    }
+
+    .slide.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 34px;
+      font-weight: 200;
+      cursor: pointer;
+      padding: 15px;
+      opacity: 0.65;
+      transition: opacity 0.2s;
+    }
+
+    .slide-arrow:hover {
+      opacity: 1;
+    }
+
+    .slide-arrow.prev {
+      left: 0;
+    }
+
+    .slide-arrow.next {
+      right: 0;
+    }
+
+    /* SHOP */
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 55px 30px;
+    }
+
+    .shop-item {
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .shop-item img {
+      width: 100%;
+      height: 340px;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.2s;
+    }
+
+    .shop-item:hover img {
+      opacity: 0.85;
+    }
+
+    .shop-item h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      margin: 16px 0 5px;
+    }
+
+    .shop-price {
+      color: var(--text);
+      font-size: 16px;
+      font-weight: normal;
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    /* ARTWORK DETAIL */
+
+    .back-link {
+      display: inline-block;
+      color: var(--secondary);
+      margin-bottom: 35px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.7fr);
+      gap: 70px;
+      align-items: center;
+    }
+
+    .detail-image {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .detail-info h1 {
+      margin-bottom: 20px;
+    }
+
+    .detail-info p {
+      color: var(--secondary);
+      margin: 5px 0;
+    }
+
+    .detail-info .detail-price {
+      color: var(--text);
+      font-size: 20px;
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      border: 1px solid var(--text);
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 14px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .contact-link:hover {
+      background: var(--text);
+      color: var(--background);
+    }
+
+    /* ABOUT AND CONTACT */
+
+    .information {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .information h1 {
+      margin-bottom: 35px;
+    }
+
+    .information p {
+      color: var(--secondary);
+      margin-bottom: 22px;
+    }
+
+    .information a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--secondary);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+      header {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        gap: 22px;
+      }
+
+      .page {
+        padding-top: 35px;
+      }
+
+      .slideshow {
+        height: 65vh;
+      }
+
+      .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 15px;
+      }
+
+      .shop-item img {
+        height: 240px;
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .detail-image {
+        max-height: 60vh;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .shop-item img {
+        height: 190px;
+      }
+
+      .shop-item h3 {
+        font-size: 14px;
+      }
+
+      .shop-price {
+        font-size: 14px;
+      }
+
+      .slideshow {
+        height: 55vh;
+      }
+
+      .slide-arrow {
+        font-size: 26px;
+        padding: 8px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-
-  <a class="logo" href="#" onclick="showPage('home'); return false;">
-    Alexander Kuhn
-  </a>
-
-  <nav>
-    <a href="#" id="nav-home" class="active"
-       onclick="showPage('home'); return false;">Home</a>
-
-    <a href="#" id="nav-shop"
-       onclick="showPage('shop'); return false;">Shop</a>
-
-    <a href="#" id="nav-about"
-       onclick="showPage('about'); return false;">About</a>
-
-    <a href="#" id="nav-contact"
-       onclick="showPage('contact'); return false;">Contact</a>
-  </nav>
-
-</header>
-
-
-<main>
-
-<!-- HOME -->
-
-<section id="home" class="page active">
-
-  <div class="slideshow">
-
-    <button class="slide-arrow"
-            onclick="changeSlide(-1)"
-            aria-label="Previous image">
-      &#8592;
-    </button>
-
-    <div class="slide-image-container">
-      <img id="slide-image"
-           class="slide-image"
-           src="IMG_2805.jpeg"
-           alt="Artwork by Alexander Kuhn">
-    </div>
-
-    <button class="slide-arrow"
-            onclick="changeSlide(1)"
-            aria-label="Next image">
-      &#8594;
-    </button>
-
-  </div>
-
-</section>
-
-
-<!-- SHOP -->
-
-<section id="shop" class="page">
-
-  <div class="shop-intro">
-    <h1>Available Works</h1>
-  </div>
-
-  <div class="shop-grid" id="shop-grid">
-  </div>
-
-</section>
-
-
-<!-- ARTWORK DETAIL -->
-
-<section id="artwork-page" class="page">
-
-  <a href="#" class="back-link"
-     onclick="showPage('shop'); return false;">
-    &#8592; Back to Shop
-  </a>
-
-  <div class="artwork-detail">
-
-    <div class="detail-image-container">
-      <img id="detail-image"
-           class="detail-image"
-           src=""
-           alt="">
-    </div>
-
-    <div class="detail-info">
-
-      <h1 id="detail-title"></h1>
-
-      <div class="detail-meta">
-        <div id="detail-year"></div>
-        <div id="detail-medium"></div>
-        <div id="detail-size"></div>
-      </div>
-
-      <div class="detail-price" id="detail-price"></div>
-
-      <p class="detail-description">
-        Each painting is an original artwork.
-
-        For purchase inquiries or further information,
-        please feel free to contact me directly.
-      </p>
-
-      <a id="purchase-link"
-         class="purchase-link"
-         href="">
-        Inquire about this artwork
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section id="about" class="page">
-
-  <div class="information">
-
-    <h1>About</h1>
-
-    <p>
-      I grew up in a small, rather conservative village
-      in southern Germany. Before finding my way into
-      painting, I studied mathematics, drawn to its
-      abstract beauty and the way it reveals the
-      underlying structures of complex problems.
-    </p>
-
-    <p>
-      Over time, I realised that what fascinated me
-      most about mathematics was the ability to reduce
-      complexity to its essential elements.
-      This is something I also seek in painting:
-      simplifying complex compositions, using as few
-      brushstrokes as possible, and capturing the
-      essence of a moment.
-    </p>
-
-    <p>
-      I work across different media and enjoy
-      experimenting with materials and techniques.
-      At the moment, my favourite approach is
-      alla prima oil painting, often working
-      outdoors and painting directly from life.
-    </p>
-
-  </div>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact" class="page">
-
-  <div class="information">
-
-    <h1>Contact</h1>
-
-    <p>
-      For artwork inquiries, purchases, commissions
-      or collaborations, please feel free to get in touch.
-    </p>
-
-    <a class="contact-link"
-       href="mailto:kuhn.alex@icloud.com">
-      kuhn.alex@icloud.com
+  <header>
+    <a href="#" class="logo" onclick="showPage('home'); return false;">
+      Alexander Kuhn
     </a>
 
-  </div>
-
-</section>
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-  <p>&copy; 2026 Alexander Kuhn</p>
-
-  <a href="impressum.html">Legal Notice</a>
-  <a href="datenschutz.html">Privacy Policy</a>
-
-</footer>
-
-
-<script>
-
-/* Artwork collection */
-
-const artworks = [
-
-  {
-    image: "IMG_2805.jpeg",
-    title: "Path to Wharariki Beach",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "40 × 30 cm",
-    price: 180
-  },
-
-  {
-    image: "IMG_2799.jpeg",
-    title: "Croatian Window View",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "35 × 25 cm",
-    price: 150
-  },
-
-  {
-    image: "IMG_2795.jpeg",
-    title: "Stockholm Evening",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "20 × 30 cm",
-    price: 120
-  },
-
-  {
-    image: "IMG_2789.jpeg",
-    title: "Sydney",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "20 × 30 cm",
-    price: 130
-  },
-
-  {
-    image: "IMG_2785.jpeg",
-    title: "Byron Bay",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "40 × 30 cm",
-    price: 190
-  },
-
-  {
-    image: "IMG_2772.jpeg",
-    title: "Hoibruck After Heavy Rain",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "40 × 30 cm",
-    price: 180
-  },
-
-  {
-    image: "IMG_2767.jpeg",
-    title: "Garden Sunset",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "20 × 30 cm",
-    price: 110
-  },
-
-  {
-    image: "IMG_2725.jpeg",
-    title: "Sunset Surf",
-    year: "2026",
-    medium: "Oil and wax on paper",
-    size: "20 × 35 cm",
-    price: 140
-  },
-
-  {
-    image: "IMG_2515.jpeg",
-    title: "Waking Up",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "140 × 80 cm",
-    price: 300
-  },
-
-  {
-    image: "IMG_2024.jpeg",
-    title: "Sunset on the Fields",
-    year: "2026",
-    medium: "Watercolor on cardboard",
-    size: "30 × 42 cm",
-    price: 100
-  },
-
-  {
-    image: "IMG_2002.jpeg",
-    title: "A Lighter Flow",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "140 × 80 cm",
-    price: 300
-  },
-
-  {
-    image: "IMG_1907.jpeg",
-    title: "Donau Nocturne",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "30 × 30 cm",
-    price: 150
-  },
-
-  {
-    image: "IMG_1572.jpeg",
-    title: "Appenzell Bench",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "30 × 45 cm",
-    price: 180
-  },
-
-  {
-    image: "IMG_1457.jpeg",
-    title: "Sunset Surf No. 2",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "40 × 20 cm",
-    price: 130
-  },
-
-  {
-    image: "IMG_1434.jpeg",
-    title: "Corfu",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "30 × 30 cm",
-    price: 150
-  },
-
-  {
-    image: "IMG_0973.jpeg",
-    title: "Foresty River",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "40 × 30 cm",
-    price: 170
-  },
-
-  {
-    image: "IMG_0963.jpeg",
-    title: "Moonlight Lake",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "30 × 40 cm",
-    price: 170
-  },
-
-  {
-    image: "IMG_2344.jpeg",
-    title: "Thai Beach",
-    year: "2026",
-    medium: "Oil and wax on paper",
-    size: "30 × 45 cm",
-    price: 160
-  },
-
-  {
-    image: "IMG_0162.jpeg",
-    title: "Dream Hourglass",
-    year: "2026",
-    medium: "Digital pastel crayon",
-    size: "25 × 10 cm",
-    price: 70
-  },
-
-  {
-    image: "IMG_2729.jpeg",
-    title: "Balcony View No. 1",
-    year: "2026",
-    medium: "Oil on paper",
-    size: "20 × 35 cm",
-    price: 120
-  },
-
-  {
-    image: "IMG_2731.jpeg",
-    title: "Balcony View No. 2",
-    year: "2026",
-    medium: "Oil on paper",
-    size: "20 × 35 cm",
-    price: 120
-  },
-
-  {
-    image: "IMG_2734.jpeg",
-    title: "Panama Canal",
-    year: "2026",
-    medium: "Watercolor on cardboard",
-    size: "20 × 35 cm",
-    price: 90
-  },
-
-  {
-    image: "IMG_2736.jpeg",
-    title: "Secret Forest Path",
-    year: "2026",
-    medium: "Watercolor on cardboard",
-    size: "30 × 30 cm",
-    price: 110
-  },
-
-  {
-    image: "IMG_2737.jpeg",
-    title: "Hirschwald Afternoon",
-    year: "2026",
-    medium: "Watercolor on cardboard",
-    size: "40 × 30 cm",
-    price: 130
-  },
-
-  {
-    image: "IMG_2738.jpeg",
-    title: "Dreamy Mountain Lake",
-    year: "2026",
-    medium: "Oil and wax on cardboard",
-    size: "30 × 45 cm",
-    price: 150
-  },
-
-  {
-    image: "IMG_2739.jpeg",
-    title: "Blue Gin Bottle",
-    year: "2026",
-    medium: "Oil and wax on panel",
-    size: "20 × 30 cm",
-    price: 120
-  },
-
-  {
-    image: "IMG_2741.jpeg",
-    title: "Forest Hut",
-    year: "2026",
-    medium: "Oil on panel",
-    size: "32 × 40 cm",
-    price: 170
-  },
-
-  {
-    image: "IMG_2745.jpeg",
-    title: "Sunny Tree Farm",
-    year: "2026",
-    medium: "Acrylic markers on cardboard",
-    size: "45 × 60 cm",
-    price: 160
-  },
-
-  {
-    image: "IMG_2747.jpeg",
-    title: "Lake before Rain",
-    year: "2026",
-    medium: "Oil and wax on paper",
-    size: "40 × 55 cm",
-    price: 180
-  },
-
-  {
-    image: "IMG_2752.jpeg",
-    title: "Palm Sunset",
-    year: "2026",
-    medium: "Watercolor on paper",
-    size: "15 × 9 cm",
-    price: 60
-  },
-
-  {
-    image: "IMG_2754.jpeg",
-    title: "Snowy Mountains",
-    year: "2026",
-    medium: "Watercolor on cardboard",
-    size: "15 × 20 cm",
-    price: 80
-  },
-
-  {
-    image: "IMG_2755.jpeg",
-    title: "Blanket in the Grass",
-    year: "2026",
-    medium: "Watercolor on paper",
-    size: "15 × 9 cm",
-    price: 60
-  },
-
-  {
-    image: "IMG_2756.jpeg",
-    title: "Sunny Morning Forest",
-    year: "2026",
-    medium: "Oil and wax on cardboard",
-    size: "20 × 37 cm",
-    price: 130
-  },
-
-  {
-    image: "IMG_2758.jpeg",
-    title: "Bird's House",
-    year: "2026",
-    medium: "Watercolor on cardboard",
-    size: "30 × 25 cm",
-    price: 100
-  },
-
-  {
-    image: "IMG_2759.jpeg",
-    title: "Purple Sky Reflection",
-    year: "2026",
-    medium: "Acrylic on canvas",
-    size: "28 × 20 cm",
-    price: 110
-  }
-
-];
-
-
-/* Navigation */
-
-function showPage(page) {
-
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.remove("active");
-  });
-
-  document.getElementById(page).classList.add("active");
-
-  document.querySelectorAll("nav a").forEach(link => {
-    link.classList.remove("active");
-  });
-
-  const navLink = document.getElementById("nav-" + page);
-
-  if (navLink) {
-    navLink.classList.add("active");
-  }
-
-  window.scrollTo(0, 0);
-}
-
-
-/* Home slideshow */
-
-let currentSlide = 0;
-
-function updateSlide() {
-
-  document.getElementById("slide-image").src =
-    artworks[currentSlide].image;
-
-  document.getElementById("slide-image").alt =
-    "Artwork by Alexander Kuhn";
-}
-
-function changeSlide(direction) {
-
-  currentSlide += direction;
-
-  if (currentSlide < 0) {
-    currentSlide = artworks.length - 1;
-  }
-
-  if (currentSlide >= artworks.length) {
-    currentSlide = 0;
-  }
-
-  updateSlide();
-}
-
-
-/* Generate shop grid */
-
-const shopGrid = document.getElementById("shop-grid");
-
-artworks.forEach((artwork, index) => {
-
-  const item = document.createElement("article");
-  item.className = "shop-item";
-
-  const image = document.createElement("img");
-  image.src = artwork.image;
-  image.alt = artwork.title;
-  image.loading = "lazy";
-
-  const title = document.createElement("h3");
-  title.textContent = artwork.title;
-
-  const price = document.createElement("div");
-  price.className = "shop-price";
-  price.textContent =
-    artwork.price.toLocaleString("de-DE") + " €";
-
-  item.appendChild(image);
-  item.appendChild(title);
-  item.appendChild(price);
-
-  item.addEventListener("click", () => {
-    openArtwork(index);
-  });
-
-  shopGrid.appendChild(item);
-
-});
-
-
-/* Individual artwork page */
-
-function openArtwork(index) {
-
-  const artwork = artworks[index];
-
-  document.getElementById("detail-image").src =
-    artwork.image;
-
-  document.getElementById("detail-image").alt =
-    artwork.title;
-
-  document.getElementById("detail-title").textContent =
-    artwork.title;
-
-  document.getElementById("detail-year").textContent =
-    "Year: " + artwork.year;
-
-  document.getElementById("detail-medium").textContent =
-    "Medium: " + artwork.medium;
-
-  document.getElementById("detail-size").textContent =
-    "Size: " + artwork.size;
-
-  document.getElementById("detail-price").textContent =
-    artwork.price.toLocaleString("de-DE") + " €";
-
-  const subject = encodeURIComponent(
-    "Artwork inquiry: " + artwork.title
-  );
-
-  const body = encodeURIComponent(
-    "Hello Alexander,\n\n" +
-    "I am interested in your artwork \"" +
-    artwork.title + "\".\n\n" +
-    "Could you please provide further information?\n\n" +
-    "Best regards"
-  );
-
-  document.getElementById("purchase-link").href =
-    "mailto:kuhn.alex@icloud.com?subject=" +
-    subject + "&body=" + body;
-
-  showPage("artwork-page");
-}
-
-
-/* Keyboard navigation for slideshow */
-
-document.addEventListener("keydown", event => {
-
-  if (!document.getElementById("home").classList.contains("active")) {
-    return;
-  }
-
-  if (event.key === "ArrowLeft") {
-    changeSlide(-1);
-  }
-
-  if (event.key === "ArrowRight") {
-    changeSlide(1);
-  }
-
-});
-
-</script>
+    <nav>
+      <a href="#" class="active" data-page="home" onclick="showPage('home'); return false;">Home</a>
+      <a href="#" data-page="shop" onclick="showPage('shop'); return false;">Shop</a>
+      <a href="#" data-page="about" onclick="showPage('about'); return false;">About</a>
+      <a href="#" data-page="contact" onclick="showPage('contact'); return false;">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+
+    <section id="home" class="page active">
+
+      <div class="slideshow" id="slideshow">
+
+        <button class="slide-arrow prev" onclick="changeSlide(-1)" aria-label="Previous image">
+          &#8249;
+        </button>
+
+        <button class="slide-arrow next" onclick="changeSlide(1)" aria-label="Next image">
+          &#8250;
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SHOP -->
+
+    <section id="shop" class="page">
+
+      <h1>Available Works</h1>
+
+      <div class="shop-grid" id="shop-grid"></div>
+
+    </section>
+
+
+    <!-- ARTWORK DETAIL -->
+
+    <section id="artwork-detail" class="page">
+
+      <a class="back-link" onclick="showPage('shop')">
+        &#8592; Back to Shop
+      </a>
+
+      <div class="detail-layout">
+
+        <img id="detail-image" class="detail-image" src="" alt="">
+
+        <div class="detail-info">
+          <h1 id="detail-title"></h1>
+
+          <p id="detail-year"></p>
+          <p id="detail-medium"></p>
+          <p id="detail-size"></p>
+
+          <p class="detail-price" id="detail-price"></p>
+
+          <a id="detail-contact" class="contact-link" href="">
+            Enquire about this painting
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about" class="page">
+
+      <div class="information">
+
+        <h1>About</h1>
+
+        <p>
+          I grew up in a small, rather conservative village
+          in southern Germany. Before getting into painting,
+          I studied mathematics. I always loved the abstract
+          side of it and the way you could approach seemingly
+          complicated things by breaking them down into
+          something simple.
+        </p>
+
+        <p>
+          At some point, I realised that this was also what
+          I wanted to do with painting. Taking a complex
+          scene and reducing it to what really matters.
+          Trying to capture the feeling of a place or a
+          moment with as few brushstrokes as possible.
+        </p>
+
+        <p>
+          I enjoy working with different materials and
+          techniques, but lately I have been spending most
+          of my time painting with oils, mostly alla prima
+          and often plein air, directly outside in nature.
+          I like keeping things simple, working from
+          observation and seeing where a painting takes me.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="page">
+
+      <div class="information">
+
+        <h1>Contact</h1>
+
+        <p>
+          For questions about available paintings,
+          commissions or anything else, feel free to get in touch.
+        </p>
+
+        <p>
+          <a href="mailto:YOUR-EMAIL-ADDRESS">
+            YOUR-EMAIL-ADDRESS
+          </a>
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <span>© 2026 Alexander Kuhn</span>
+
+    <div class="footer-links">
+      <a href="imprint.html">Imprint</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    // ARTWORK DATA
+
+    const artworks = [
+
+      {
+        image: "IMG_2805.jpeg",
+        title: "Path to Wharariki Beach",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "40 × 30 cm",
+        price: 180
+      },
+
+      {
+        image: "IMG_2799.jpeg",
+        title: "Croatian Window View",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "35 × 25 cm",
+        price: 150
+      },
+
+      {
+        image: "IMG_2795.jpeg",
+        title: "Stockholm Evening",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "20 × 30 cm",
+        price: 120
+      },
+
+      {
+        image: "IMG_2789.jpeg",
+        title: "Sydney",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "20 × 30 cm",
+        price: 130
+      },
+
+      {
+        image: "IMG_2785.jpeg",
+        title: "Byron Bay",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "40 × 30 cm",
+        price: 190
+      },
+
+      {
+        image: "IMG_2772.jpeg",
+        title: "Hoibruck After Heavy Rain",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "40 × 30 cm",
+        price: 180
+      },
+
+      {
+        image: "IMG_2767.jpeg",
+        title: "Garden Sunset",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "20 × 30 cm",
+        price: 110
+      },
+
+      {
+        image: "IMG_2725.jpeg",
+        title: "Sunset Surf",
+        year: "2026",
+        medium: "Oil and wax on paper",
+        size: "20 × 35 cm",
+        price: 140
+      },
+
+      {
+        image: "IMG_2515.jpeg",
+        title: "Waking Up",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "140 × 80 cm",
+        price: 300
+      },
+
+      {
+        image: "IMG_2024.jpeg",
+        title: "Sunset on the Fields",
+        year: "2026",
+        medium: "Watercolor on cardboard",
+        size: "30 × 42 cm",
+        price: 100
+      },
+
+      {
+        image: "IMG_2002.jpeg",
+        title: "A Lighter Flow",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "140 × 80 cm",
+        price: 300
+      },
+
+      {
+        image: "IMG_1907.jpeg",
+        title: "Donau Nocturne",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "30 × 30 cm",
+        price: 150
+      },
+
+      {
+        image: "IMG_1572.jpeg",
+        title: "Appenzell Bench",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "30 × 45 cm",
+        price: 180
+      },
+
+      {
+        image: "IMG_1457.jpeg",
+        title: "Sunset Surf No. 2",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "40 × 20 cm",
+        price: 130
+      },
+
+      {
+        image: "IMG_1434.jpeg",
+        title: "Corfu",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "30 × 30 cm",
+        price: 150
+      },
+
+      {
+        image: "IMG_0973.jpeg",
+        title: "Foresty River",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "40 × 30 cm",
+        price: 170
+      },
+
+      {
+        image: "IMG_0963.jpeg",
+        title: "Moonlight Lake",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "30 × 40 cm",
+        price: 170
+      },
+
+      {
+        image: "IMG_2344.jpeg",
+        title: "Thai Beach",
+        year: "2026",
+        medium: "Oil and wax on paper",
+        size: "30 × 45 cm",
+        price: 160
+      },
+
+      {
+        image: "IMG_0162.jpeg",
+        title: "Dream Hourglass",
+        year: "2026",
+        medium: "Digital pastel crayon",
+        size: "25 × 10 cm",
+        price: 70
+      },
+
+      {
+        image: "IMG_2729.jpeg",
+        title: "Balcony View No. 1",
+        year: "2026",
+        medium: "Oil on paper",
+        size: "20 × 35 cm",
+        price: 120
+      },
+
+      {
+        image: "IMG_2731.jpeg",
+        title: "Balcony View No. 2",
+        year: "2026",
+        medium: "Oil on paper",
+        size: "20 × 35 cm",
+        price: 120
+      },
+
+      {
+        image: "IMG_2734.jpeg",
+        title: "Panama Canal",
+        year: "2026",
+        medium: "Watercolor on cardboard",
+        size: "20 × 35 cm",
+        price: 90
+      },
+
+      {
+        image: "IMG_2736.jpeg",
+        title: "Secret Forest Path",
+        year: "2026",
+        medium: "Watercolor on cardboard",
+        size: "30 × 30 cm",
+        price: 110
+      },
+
+      {
+        image: "IMG_2737.jpeg",
+        title: "Hirschwald Afternoon",
+        year: "2026",
+        medium: "Watercolor on cardboard",
+        size: "40 × 30 cm",
+        price: 130
+      },
+
+      {
+        image: "IMG_2738.jpeg",
+        title: "Dreamy Mountain Lake",
+        year: "2026",
+        medium: "Oil and wax on cardboard",
+        size: "30 × 45 cm",
+        price: 150
+      },
+
+      {
+        image: "IMG_2739.jpeg",
+        title: "Blue Gin Bottle",
+        year: "2026",
+        medium: "Oil and wax on panel",
+        size: "20 × 30 cm",
+        price: 120
+      },
+
+      {
+        image: "IMG_2741.jpeg",
+        title: "Forest Hut",
+        year: "2026",
+        medium: "Oil on panel",
+        size: "32 × 40 cm",
+        price: 170
+      },
+
+      {
+        image: "IMG_2745.jpeg",
+        title: "Sunny Tree Farm",
+        year: "2026",
+        medium: "Acrylic markers on cardboard",
+        size: "45 × 60 cm",
+        price: 160
+      },
+
+      {
+        image: "IMG_2747.jpeg",
+        title: "Lake before Rain",
+        year: "2026",
+        medium: "Oil and wax on paper",
+        size: "40 × 55 cm",
+        price: 180
+      },
+
+      {
+        image: "IMG_2752.jpeg",
+        title: "Palm Sunset",
+        year: "2026",
+        medium: "Watercolor on paper",
+        size: "15 × 9 cm",
+        price: 60
+      },
+
+      {
+        image: "IMG_2754.jpeg",
+        title: "Snowy Mountains",
+        year: "2026",
+        medium: "Watercolor on cardboard",
+        size: "15 × 20 cm",
+        price: 80
+      },
+
+      {
+        image: "IMG_2755.jpeg",
+        title: "Blanket in the Grass",
+        year: "2026",
+        medium: "Watercolor on paper",
+        size: "15 × 9 cm",
+        price: 60
+      },
+
+      {
+        image: "IMG_2756.jpeg",
+        title: "Sunny Morning Forest",
+        year: "2026",
+        medium: "Oil and wax on cardboard",
+        size: "20 × 37 cm",
+        price: 130
+      },
+
+      {
+        image: "IMG_2758.jpeg",
+        title: "Bird's House",
+        year: "2026",
+        medium: "Watercolor on cardboard",
+        size: "30 × 25 cm",
+        price: 100
+      },
+
+      {
+        image: "IMG_2759.jpeg",
+        title: "Purple Sky Reflection",
+        year: "2026",
+        medium: "Acrylic on canvas",
+        size: "28 × 20 cm",
+        price: 110
+      }
+
+    ];
+
+
+    // NAVIGATION
+
+    function showPage(pageId) {
+
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      const selectedPage = document.getElementById(pageId);
+
+      if (selectedPage) {
+        selectedPage.classList.add("active");
+      }
+
+      document.querySelectorAll("nav a").forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.dataset.page === pageId
+        );
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+
+    // SLIDESHOW
+
+    let currentSlide = 0;
+
+    const slideshowImages = [
+      "IMG_2805.jpeg",
+      "IMG_2799.jpeg",
+      "IMG_2795.jpeg",
+      "IMG_2789.jpeg",
+      "IMG_2785.jpeg",
+      "IMG_2772.jpeg",
+      "IMG_2767.jpeg",
+      "IMG_2725.jpeg"
+    ];
+
+    function createSlideshow() {
+
+      const slideshow = document.getElementById("slideshow");
+
+      slideshowImages.forEach((image, index) => {
+
+        const slide = document.createElement("div");
+
+        slide.className = "slide";
+
+        if (index === 0) {
+          slide.classList.add("active");
+        }
+
+        const img = document.createElement("img");
+
+        img.src = image;
+        img.alt = "Painting by Alexander Kuhn";
+
+        slide.appendChild(img);
+
+        slideshow.insertBefore(
+          slide,
+          slideshow.querySelector(".prev")
+        );
+
+      });
+
+    }
+
+    function changeSlide(direction) {
+
+      const slides = document.querySelectorAll(".slide");
+
+      if (!slides.length) return;
+
+      slides[currentSlide].classList.remove("active");
+
+      currentSlide += direction;
+
+      if (currentSlide >= slides.length) {
+        currentSlide = 0;
+      }
+
+      if (currentSlide < 0) {
+        currentSlide = slides.length - 1;
+      }
+
+      slides[currentSlide].classList.add("active");
+
+    }
+
+
+    // SHOP GRID
+
+    function createShop() {
+
+      const grid = document.getElementById("shop-grid");
+
+      artworks.forEach((artwork, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "shop-item";
+
+        const img = document.createElement("img");
+
+        img.src = artwork.image;
+        img.alt = artwork.title;
+
+        const title = document.createElement("h3");
+
+        title.textContent = artwork.title;
+
+        const price = document.createElement("div");
+
+        price.className = "shop-price";
+        price.textContent = "€" + artwork.price;
+
+        item.appendChild(img);
+        item.appendChild(title);
+        item.appendChild(price);
+
+        item.addEventListener("click", () => {
+          openArtwork(index);
+        });
+
+        grid.appendChild(item);
+
+      });
+
+    }
+
+
+    // ARTWORK DETAIL
+
+    function openArtwork(index) {
+
+      const artwork = artworks[index];
+
+      document.getElementById("detail-image").src = artwork.image;
+      document.getElementById("detail-image").alt = artwork.title;
+
+      document.getElementById("detail-title").textContent = artwork.title;
+      document.getElementById("detail-year").textContent = artwork.year;
+      document.getElementById("detail-medium").textContent = artwork.medium;
+      document.getElementById("detail-size").textContent = artwork.size;
+
+      document.getElementById("detail-price").textContent =
+        "€" + artwork.price;
+
+      const email = "YOUR-EMAIL-ADDRESS";
+
+      const subject = encodeURIComponent(
+        "Enquiry about " + artwork.title
+      );
+
+      const body = encodeURIComponent(
+        "Hello,\n\nI am interested in the painting \"" +
+        artwork.title +
+        "\". Could you please provide more information?\n\nBest regards"
+      );
+
+      document.getElementById("detail-contact").href =
+        "mailto:" + email +
+        "?subject=" + subject +
+        "&body=" + body;
+
+      showPage("artwork-detail");
+
+    }
+
+
+    // INITIALIZE
+
+    createSlideshow();
+    createShop();
+
+  </script>
 
 </body>
 </html>
-
-
