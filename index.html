@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Alexander Kuhn | Artist</title>
-  <meta name="description" content="Exploring nature, light and atmosphere through painting.">
+  <title>Alexander Kuhn | Painter</title>
+  <meta name="description" content="Paintings exploring nature, light, beauty and composition.">
 
   <style>
     :root {
@@ -29,7 +29,7 @@
       background: var(--background);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 15px;
+      font-size: 17px;
       line-height: 1.8;
       -webkit-font-smoothing: antialiased;
     }
@@ -48,20 +48,32 @@
       border-bottom: 1px solid var(--line);
     }
 
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
     .logo {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: bold;
       letter-spacing: 0.2px;
     }
 
+    .role {
+      color: var(--secondary);
+      font-size: 15px;
+      font-weight: normal;
+    }
+
     nav {
       display: flex;
-      gap: 30px;
+      gap: 32px;
     }
 
     nav a {
       color: var(--secondary);
-      font-size: 14px;
+      font-size: 16px;
       transition: color 0.2s;
     }
 
@@ -87,7 +99,7 @@
 
     h1 {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: normal;
       margin: 0 0 35px;
     }
@@ -135,12 +147,13 @@
       border: none;
       background: transparent;
       color: var(--text);
-      font-size: 34px;
+      font-size: 38px;
       font-weight: 200;
       cursor: pointer;
       padding: 15px;
       opacity: 0.65;
       transition: opacity 0.2s;
+      z-index: 2;
     }
 
     .slide-arrow:hover {
@@ -182,7 +195,7 @@
 
     .shop-item h3 {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: bold;
       text-align: center;
       margin: 16px 0 5px;
@@ -190,8 +203,17 @@
 
     .shop-price {
       color: var(--text);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: normal;
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    .sold-out {
+      color: var(--secondary);
+      font-size: 15px;
+      letter-spacing: 1px;
+      font-weight: bold;
       text-align: center;
       margin-top: 3px;
     }
@@ -202,7 +224,7 @@
       display: inline-block;
       color: var(--secondary);
       margin-bottom: 35px;
-      font-size: 14px;
+      font-size: 16px;
       cursor: pointer;
     }
 
@@ -235,7 +257,16 @@
 
     .detail-info .detail-price {
       color: var(--text);
-      font-size: 20px;
+      font-size: 22px;
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+
+    .detail-info .detail-sold-out {
+      color: var(--secondary);
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 1px;
       margin-top: 25px;
       margin-bottom: 25px;
     }
@@ -243,9 +274,9 @@
     .contact-link {
       display: inline-block;
       border: 1px solid var(--text);
-      padding: 10px 20px;
+      padding: 11px 22px;
       margin-top: 10px;
-      font-size: 14px;
+      font-size: 16px;
       transition: background 0.2s, color 0.2s;
     }
 
@@ -257,7 +288,7 @@
     /* ABOUT AND CONTACT */
 
     .information {
-      max-width: 650px;
+      max-width: 700px;
       margin: 0 auto;
     }
 
@@ -267,7 +298,8 @@
 
     .information p {
       color: var(--secondary);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+      font-size: 17px;
     }
 
     .information a {
@@ -282,19 +314,10 @@
       border-top: 1px solid var(--line);
       padding: 25px 5%;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       color: var(--secondary);
-      font-size: 13px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 25px;
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
+      font-size: 14px;
     }
 
     /* MOBILE */
@@ -338,16 +361,36 @@
     }
 
     @media (max-width: 480px) {
+      .brand {
+        gap: 8px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .role {
+        font-size: 14px;
+      }
+
+      nav {
+        gap: 18px;
+      }
+
+      nav a {
+        font-size: 15px;
+      }
+
       .shop-item img {
         height: 190px;
       }
 
       .shop-item h3 {
-        font-size: 14px;
+        font-size: 15px;
       }
 
       .shop-price {
-        font-size: 14px;
+        font-size: 15px;
       }
 
       .slideshow {
@@ -355,8 +398,12 @@
       }
 
       .slide-arrow {
-        font-size: 26px;
+        font-size: 28px;
         padding: 8px;
+      }
+
+      .information p {
+        font-size: 16px;
       }
 
       footer {
@@ -370,8 +417,9 @@
 <body>
 
   <header>
-    <a href="#" class="logo" onclick="showPage('home'); return false;">
-      Alexander Kuhn
+    <a href="#" class="brand" onclick="showPage('home'); return false;">
+      <span class="logo">Alexander Kuhn</span>
+      <span class="role">Painter</span>
     </a>
 
     <nav>
@@ -407,8 +455,6 @@
 
     <section id="shop" class="page">
 
-      <h1>Available Works</h1>
-
       <div class="shop-grid" id="shop-grid"></div>
 
     </section>
@@ -433,7 +479,7 @@
           <p id="detail-medium"></p>
           <p id="detail-size"></p>
 
-          <p class="detail-price" id="detail-price"></p>
+          <p id="detail-price"></p>
 
           <a id="detail-contact" class="contact-link" href="">
             Enquire about this painting
@@ -454,29 +500,37 @@
         <h1>About</h1>
 
         <p>
-          I grew up in a small, rather conservative village
-          in southern Germany. Before getting into painting,
-          I studied mathematics. I always loved the abstract
-          side of it and the way you could approach seemingly
-          complicated things by breaking them down into
-          something simple.
+          I grew up in a small village in southern Germany.
+          Before getting into painting, I studied mathematics.
+          I have always enjoyed looking for patterns, structures
+          and simple solutions in things that might seem
+          complicated at first.
         </p>
 
         <p>
-          At some point, I realised that this was also what
-          I wanted to do with painting. Taking a complex
-          scene and reducing it to what really matters.
-          Trying to capture the feeling of a place or a
-          moment with as few brushstrokes as possible.
+          I think that way of looking at the world has found
+          its way into my painting as well. I love reducing a
+          scene to its essential elements, finding a balance
+          between shapes, colours and light. For me, a painting
+          is often about getting the composition right and
+          finding a certain simplicity without losing what
+          makes a place special.
         </p>
 
         <p>
-          I enjoy working with different materials and
-          techniques, but lately I have been spending most
-          of my time painting with oils, mostly alla prima
-          and often plein air, directly outside in nature.
-          I like keeping things simple, working from
-          observation and seeing where a painting takes me.
+          I spend quite a bit of time travelling and camping
+          in my van. Being outside, exploring new places and
+          spending time in nature are a big part of my life.
+          I often come across scenes, little details or
+          compositions that make me want to stop and paint.
+        </p>
+
+        <p>
+          Lately, I have been focusing mostly on oil painting,
+          often working alla prima and plein air, directly
+          outside. I enjoy working quickly, observing what is
+          in front of me and trying to capture the beauty of
+          a moment with a few honest brushstrokes.
         </p>
 
       </div>
@@ -498,8 +552,8 @@
         </p>
 
         <p>
-          <a href="mailto:YOUR-EMAIL-ADDRESS">
-            YOUR-EMAIL-ADDRESS
+          <a href="mailto:kuhn.alex@icloud.com">
+            kuhn.alex@icloud.com
           </a>
         </p>
 
@@ -511,18 +565,38 @@
 
 
   <footer>
-
     <span>© 2026 Alexander Kuhn</span>
-
-    <div class="footer-links">
-      <a href="imprint.html">Imprint</a>
-      <a href="privacy.html">Privacy</a>
-    </div>
-
   </footer>
 
 
   <script>
+
+    // HOME SLIDESHOW
+    // Add or remove image filenames here to choose what appears on Home.
+
+    const featuredImages = [
+      "IMG_2805.jpeg",
+      "IMG_2799.jpeg",
+      "IMG_2795.jpeg",
+      "IMG_2789.jpeg",
+      "IMG_2785.jpeg",
+      "IMG_2772.jpeg",
+      "IMG_2767.jpeg",
+      "IMG_2725.jpeg",
+      "IMG_2515.jpeg",
+      "IMG_2024.jpeg",
+      "IMG_2002.jpeg",
+      "IMG_1907.jpeg",
+      "IMG_1572.jpeg",
+      "IMG_1457.jpeg",
+      "IMG_1434.jpeg",
+      "IMG_0973.jpeg",
+      "IMG_0963.jpeg",
+      "IMG_2344.jpeg",
+      "IMG_2729.jpeg",
+      "IMG_2731.jpeg"
+    ];
+
 
     // ARTWORK DATA
 
@@ -597,7 +671,7 @@
         year: "2026",
         medium: "Oil and wax on paper",
         size: "20 × 35 cm",
-        price: 140
+        soldOut: true
       },
 
       {
@@ -606,7 +680,7 @@
         year: "2026",
         medium: "Acrylic on canvas",
         size: "140 × 80 cm",
-        price: 300
+        price: 650
       },
 
       {
@@ -624,7 +698,7 @@
         year: "2026",
         medium: "Acrylic on canvas",
         size: "140 × 80 cm",
-        price: 300
+        price: 750
       },
 
       {
@@ -651,7 +725,7 @@
         year: "2026",
         medium: "Acrylic on canvas",
         size: "40 × 20 cm",
-        price: 130
+        soldOut: true
       },
 
       {
@@ -678,7 +752,7 @@
         year: "2026",
         medium: "Acrylic on canvas",
         size: "30 × 40 cm",
-        price: 170
+        soldOut: true
       },
 
       {
@@ -696,7 +770,7 @@
         year: "2026",
         medium: "Digital pastel crayon",
         size: "25 × 10 cm",
-        price: 70
+        soldOut: true
       },
 
       {
@@ -777,7 +851,7 @@
         year: "2026",
         medium: "Acrylic markers on cardboard",
         size: "45 × 60 cm",
-        price: 160
+        price: 450
       },
 
       {
@@ -786,7 +860,7 @@
         year: "2026",
         medium: "Oil and wax on paper",
         size: "40 × 55 cm",
-        price: 180
+        price: 250
       },
 
       {
@@ -875,22 +949,11 @@
 
     let currentSlide = 0;
 
-    const slideshowImages = [
-      "IMG_2805.jpeg",
-      "IMG_2799.jpeg",
-      "IMG_2795.jpeg",
-      "IMG_2789.jpeg",
-      "IMG_2785.jpeg",
-      "IMG_2772.jpeg",
-      "IMG_2767.jpeg",
-      "IMG_2725.jpeg"
-    ];
-
     function createSlideshow() {
 
       const slideshow = document.getElementById("slideshow");
 
-      slideshowImages.forEach((image, index) => {
+      featuredImages.forEach((image, index) => {
 
         const slide = document.createElement("div");
 
@@ -962,8 +1025,13 @@
 
         const price = document.createElement("div");
 
-        price.className = "shop-price";
-        price.textContent = "€" + artwork.price;
+        if (artwork.soldOut) {
+          price.className = "sold-out";
+          price.textContent = "SOLD OUT";
+        } else {
+          price.className = "shop-price";
+          price.textContent = "€" + artwork.price;
+        }
 
         item.appendChild(img);
         item.appendChild(title);
@@ -994,10 +1062,17 @@
       document.getElementById("detail-medium").textContent = artwork.medium;
       document.getElementById("detail-size").textContent = artwork.size;
 
-      document.getElementById("detail-price").textContent =
-        "€" + artwork.price;
+      const priceElement = document.getElementById("detail-price");
 
-      const email = "YOUR-EMAIL-ADDRESS";
+      if (artwork.soldOut) {
+        priceElement.textContent = "SOLD OUT";
+        priceElement.className = "detail-sold-out";
+      } else {
+        priceElement.textContent = "€" + artwork.price;
+        priceElement.className = "detail-price";
+      }
+
+      const email = "kuhn.alex@icloud.com";
 
       const subject = encodeURIComponent(
         "Enquiry about " + artwork.title
@@ -1028,3 +1103,4 @@
 
 </body>
 </html>
+
